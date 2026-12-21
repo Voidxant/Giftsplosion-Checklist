@@ -293,24 +293,13 @@ h1 {
   font-size: 1rem;
 }
 
-.game-details ol,
-.game-details ul {
+.game-details ol {
   margin: 4px 0;
   padding-left: 23px;
 }
 
 .game-details li + li {
   margin-top: 3px;
-}
-
-.game-details .edition,
-.game-details .notes {
-  margin-top: 10px;
-}
-
-.notes p + p,
-.notes ul + p {
-  margin-top: 8px;
 }
 
 /* Round off the bottom of each category's last game. */
