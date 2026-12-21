@@ -131,6 +131,12 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+.subtitle {
+  margin-top: 4px;
+  color: #665c60;
+  font-size: 0.625rem;
+}
+
 .progress-summary {
   display: flex;
   align-items: center;
