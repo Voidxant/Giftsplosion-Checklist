@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #161616;
+  background: #20252b;
+  background-image: linear-gradient(rgba(15, 20, 28, 0.34), rgba(15, 20, 28, 0.56)), url("background.png");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.page {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+
+.title-box {
+  padding: 26px 24px;
+  border: 2px solid #26212b;
+  border-radius: 16px;
+  background: #fffaf0;
+  box-shadow: 0 5px 0 rgba(20, 18, 26, 0.48), 0 12px 28px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* Checked and unchecked games occupy separate columns. */
+.checklist {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(250px, 1fr);
+  grid-auto-flow: row dense;
+  column-gap: 22px;
+  margin-top: 24px;
+}
+
+.category-heading,
+.game,
+.empty-state {
+  min-width: 0;
+  background: #fffaf0;
+  border-left: 2px solid #26212b;
+  border-right: 2px solid #26212b;
+}
+
+.category-heading {
+  grid-row: 1;
+  padding: 20px 20px 14px;
+  border-top: 2px solid #26212b;
+  border-bottom: 2px solid #d9c9c1;
+  border-radius: 16px 16px 0 0;
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.unfinished-heading,
+.unfinished-empty,
+.game {
+  grid-column: 1;
+}
+
+.finished-heading,
+.finished-empty,
+.game:has(input:checked) {
+  grid-column: 2;
+}
+
+.game {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 20px;
+  border-bottom: 1px solid #e5d9d1;
+  color: #000;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.game:has(input:checked) {
+  color: #737373;
+}
+
+.game input {
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: #a13d50;
+  cursor: pointer;
+}
+
+.game input:focus-visible {
+  outline: 2px solid #a13d50;
+  outline-offset: 3px;
+}
+
+/* Round off the bottom of each category's last game. */
+.game:nth-last-child(1 of .game:not(:has(input:checked))),
+.game:nth-last-child(1 of .game:has(input:checked)),
+.empty-state {
+  border-bottom: 2px solid #26212b;
+  border-radius: 0 0 16px 16px;
+}
+
+.empty-state {
+  display: none;
+  grid-row: 2;
+  padding: 16px 20px;
+  color: #665c60;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.checklist:not(:has(.game input:not(:checked))) .unfinished-empty,
+.checklist:not(:has(.game input:checked)) .finished-empty {
+  display: block;
+}
+
+@media (max-width: 850px) {
+  .checklist {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .unfinished-heading { order: 0; }
+  .game, .unfinished-empty { order: 1; }
+  .finished-heading {
+    order: 2;
+    margin-top: 22px;
+  }
+  .game:has(input:checked), .finished-empty { order: 3; }
+}
+
+@media (max-width: 540px) {
+  .page {
+    width: calc(100% - 28px);
+    padding-top: 20px;
+  }
+}
