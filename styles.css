@@ -32,7 +32,7 @@ body {
   font-family: "Boblox Classic", "Source Sans Pro", Arial, Helvetica, sans-serif;
   color: #161616;
   background: #20252b;
-  background-image: linear-gradient(rgba(15, 20, 28, 0.34), rgba(15, 20, 28, 0.56)), url("background.png");
+  background-image: linear-gradient(rgba(15, 20, 28, 0.34), rgba(15, 20, 28, 0.56)), url("background-giftsplosion.png");
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
@@ -149,7 +149,7 @@ h1 {
 }
 
 .progress-count::before {
-  content: counter(completed) " of 29 finished";
+  content: counter(completed) " finished";
 }
 
 .progress-track {
@@ -252,13 +252,15 @@ h1 {
 .game:has(.task-check:checked) .game-links,
 .game:has(.task-check:checked) .info-toggle,
 .game:has(.task-check:checked) .info-button,
+.game:has(.task-check:checked) .info-close,
 .game:has(.task-check:checked) .game-details {
   display: none;
 }
 
-/* The question-mark control is a checkbox so the form reset closes it too. */
+/* Radio controls keep one info menu open and reset with the form. */
 .info-toggle,
-.info-button {
+.info-button,
+.info-close {
   position: absolute;
   top: 7px;
   right: 12px;
@@ -307,7 +309,8 @@ h1 {
   cursor: pointer;
 }
 
-.info-button {
+.info-button,
+.info-close {
   display: grid;
   place-items: center;
   border: 1px solid #cf9ca4;
@@ -319,13 +322,25 @@ h1 {
   cursor: pointer;
 }
 
+.info-close {
+  display: none;
+  z-index: 2;
+  background: #a13d50;
+  color: #fff;
+}
+
+.info-toggle:checked ~ .info-close {
+  display: grid;
+}
+
 .info-toggle:hover + .info-button,
 .info-toggle:checked + .info-button {
   background: #a13d50;
   color: #fff;
 }
 
-.info-toggle:focus-visible + .info-button {
+.info-toggle:focus-visible + .info-button,
+.info-toggle:focus-visible ~ .info-close {
   outline: 2px solid #a13d50;
   outline-offset: 3px;
 }
@@ -539,3 +554,4 @@ h1 {
     transition: none;
   }
 }
+
