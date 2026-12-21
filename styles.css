@@ -246,6 +246,17 @@ h1 {
   color: #737373;
 }
 
+.game:has(.task-check:checked) .task-label {
+  padding-right: 0;
+}
+
+.game:has(.task-check:checked) .game-links,
+.game:has(.task-check:checked) .info-toggle,
+.game:has(.task-check:checked) .info-button,
+.game:has(.task-check:checked) .game-details {
+  display: none;
+}
+
 /* The question-mark control is a checkbox so the form reset closes it too. */
 .info-toggle,
 .info-button {
@@ -391,9 +402,6 @@ h1 {
 }
 
 .reset-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin-top: 8px;
 }
 
