@@ -1,3 +1,27 @@
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/SourceSansPro-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/SourceSansPro-Semibold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("fonts/SourceSansPro-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,7 +29,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Source Sans Pro", Arial, Helvetica, sans-serif;
   color: #161616;
   background: #20252b;
   background-image: linear-gradient(rgba(15, 20, 28, 0.34), rgba(15, 20, 28, 0.56)), url("background.png");
@@ -97,14 +121,14 @@ h1, h2, h3, p {
   margin: 0;
 }
 
-h1, h2 {
-  font-family: Georgia, "Times New Roman", serif;
+h1, h2, h3, button, input {
+  font-family: inherit;
 }
 
 h1 {
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .progress-summary {
